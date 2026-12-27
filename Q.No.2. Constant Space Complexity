@@ -1,0 +1,27 @@
+#include <iostream>
+using namespace std;
+
+int square(int n) {
+    int result = n * n;
+    cout << "Size of int data type: " << sizeof(int) << " bytes" << endl;
+    cout << "Size of parameter n: " << sizeof(n) << " bytes" << endl;
+    cout << "Size of result variable: " << sizeof(result) << " bytes" << endl;
+    return result;
+}
+
+int main() {
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+    int sq = square(num);
+    cout << "Square of " << num << " is: " << sq << endl;
+    cout << "Space Complexity: O(1)" << endl;
+    return 0;
+}
+// Output:
+// Enter a number: 7
+// Size of int data type: 4 bytes
+// Size of parameter n: 4 bytes
+// Size of result variable: 4 bytes
+// Square of 7 is: 49
+// Space Complexity: O(1)
