@@ -1,0 +1,22 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b, temp;
+    cout << "Enter first number (a): ";
+    cin >> a;
+    cout << "Enter second number (b): ";
+    cin >> b;
+
+    cout << "Before swapping: a = " << a << ", b = " << b << endl;
+    temp = a;
+    a = b;
+    b = temp;
+    cout << "After swapping:  a = " << a << ", b = " << b << endl;
+    return 0;
+}
+// Output:
+// Enter first number (a): 10
+// Enter second number (b): 20
+// Before swapping: a = 10, b = 20
+// After swapping:  a = 20, b = 10
