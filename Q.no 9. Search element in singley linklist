@@ -1,0 +1,43 @@
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+struct node {
+    int info;
+    node* next;
+};
+
+int main() {
+    node *head = NULL, *q = NULL, *temp;
+    int val;
+    cout << "Enter list elements (0 to stop): ";
+    while (cin >> val && val != 0) {
+        temp = (node*)malloc(sizeof(node));
+        temp->info = val;
+        temp->next = NULL;
+        if (head == NULL) head = q = temp;
+        else { q->next = temp; q = temp; }
+    }
+
+    int item;
+    cout << "Enter item to search: ";
+    cin >> item;
+
+    q = head;
+    bool found = false;
+    while (q != NULL) {
+        if (q->info == item) {
+            found = true;
+            break;
+        }
+        q = q->next;
+    }
+
+    if (found) cout << "Item " << item << " found in the list." << endl;
+    else cout << "Item " << item << " not found in the list." << endl;
+    return 0;
+}
+// Output:
+// Enter list elements (0 to stop): 5 12 24 36 0
+// Enter item to search: 24
+// Item 24 found in the list.
