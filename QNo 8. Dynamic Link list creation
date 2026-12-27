@@ -1,0 +1,41 @@
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+struct node {
+    int info;
+    node* next;
+};
+
+int main() {
+    node *start = NULL, *q = NULL, *temp;
+    int item;
+
+    cout << "Enter items (0 to stop): ";
+    cin >> item;
+    while (item != 0) {
+        temp = (node*)malloc(sizeof(node));
+        temp->info = item;
+        temp->next = NULL;
+        if (start == NULL) {
+            start = temp;
+            q = temp;
+        } else {
+            q->next = temp;
+            q = temp;
+        }
+        cin >> item;
+    }
+
+    cout << "Linked List: ";
+    q = start;
+    while (q != NULL) {
+        cout << q->info << " -> ";
+        q = q->next;
+    }
+    cout << "NULL" << endl;
+    return 0;
+}
+// Output:
+// Enter items (0 to stop): 10 20 30 40 0
+// Linked List: 10 -> 20 -> 30 -> 40 -> NULL
