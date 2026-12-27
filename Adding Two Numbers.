@@ -1,0 +1,17 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int R, a, b;
+    a = 12;
+    b = 25;
+    R = a + b;
+    cout << "First number (a): " << a << endl;
+    cout << "Second number (b): " << b << endl;
+    cout << "Sum (R): " << R << endl;
+    return 0;
+}
+// Output:
+// First number (a): 12
+// Second number (b): 25
+// Sum (R): 37
