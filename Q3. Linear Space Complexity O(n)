@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+int sum(int arr[], int n) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        total += arr[i];
+    }
+    return total;
+}
+
+int main() {
+    int n;
+    cout << "Enter array size (n): ";
+    cin >> n;
+
+    int* arr = new int[n];
+    cout << "Enter " << n << " elements: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    int totalSum = sum(arr, n);
+    cout << "Sum of elements: " << totalSum << endl;
+    cout << "Fixed overhead (int n, pointer): " << sizeof(n) + sizeof(arr) << " bytes" << endl;
+    cout << "Dynamic array memory (4 * n): " << n * sizeof(int) << " bytes" << endl;
+    cout << "Space Complexity: O(n)" << endl;
+
+    delete[] arr;
+    return 0;
+}
+// Output:
+// Enter array size (n): 5
+// Enter 5 elements: 10 20 30 40 50
+// Sum of elements: 150
+// Fixed overhead (int n, pointer): 12 bytes
+// Dynamic array memory (4 * n): 20 bytes
+// Space Complexity: O(n)
