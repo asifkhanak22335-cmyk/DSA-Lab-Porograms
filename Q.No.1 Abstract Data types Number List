@@ -1,0 +1,45 @@
+#include <iostream>
+using namespace std;
+
+class NumberList {
+private:
+    int arr[10];
+    int count;
+
+public:
+    NumberList() {
+        count = 0;
+    }
+
+    void insert(int value) {
+        if (count < 10) {
+            arr[count] = value;
+            count++;
+            cout << value << " inserted into list." << endl;
+        } else {
+            cout << "List is full!" << endl;
+        }
+    }
+
+    void printLast() {
+        if (count > 0) {
+            cout << "Last element: " << arr[count - 1] << endl;
+        } else {
+            cout << "List is empty!" << endl;
+        }
+    }
+};
+
+int main() {
+    NumberList list;
+    list.insert(15);
+    list.insert(30);
+    list.insert(45);
+    list.printLast();
+    return 0;
+}
+// Output:
+// 15 inserted into list.
+// 30 inserted into list.
+// 45 inserted into list.
+// Last element: 45
